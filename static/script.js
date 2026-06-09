@@ -15,18 +15,131 @@ const profileStatus = document.getElementById('profile-status');
 // Track if profile is loaded
 let isProfileLoaded = false;
 
-// Data source radio buttons
-document.querySelectorAll('input[name="data-source"]').forEach(radio => {
+// Profile input type radio buttons
+document.querySelectorAll('input[name="profile-input-type"]').forEach(radio => {
     radio.addEventListener('change', function() {
-        if (this.value === 'mock') {
-            mockSection.style.display = 'block';
-            apiSection.style.display = 'none';
-        } else {
+        const formSection = document.getElementById('form-input-section');
+        const mockSection = document.getElementById('mock-input-section');
+
+        if (this.value === 'form') {
+            formSection.style.display = 'block';
             mockSection.style.display = 'none';
-            apiSection.style.display = 'block';
+        } else if (this.value === 'mock') {
+            formSection.style.display = 'none';
+            mockSection.style.display = 'block';
         }
     });
 });
+
+/**
+ * Load profile from form input
+ */
+async function loadProfileFromForm() {
+    try {
+        // Get form values
+        const profileData = {
+            name: document.getElementById('profile-name').value.trim(),
+            headline: document.getElementById('profile-headline').value.trim(),
+            location: document.getElementById('profile-location').value.trim(),
+            company: document.getElementById('profile-company').value.trim(),
+            summary: document.getElementById('profile-summary').value.trim(),
+            experience: parseExperience(document.getElementById('profile-experience').value),
+            education: parseEducation(document.getElementById('profile-education').value),
+            skills: parseSkills(document.getElementById('profile-skills').value)
+        };
+
+        // Validate required fields
+        if (!profileData.name) {
+            showError('Please enter at least a name');
+            return;
+        }
+
+        showLoading(true);
+        clearError();
+
+        // Send to backend
+        const response = await fetch(`${API_BASE}/load-profile`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                use_mock: false,
+                profile_data: profileData
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || 'Failed to load profile');
+        }
+
+        handleProfileLoaded(data);
+    } catch (error) {
+        showError(`Error loading profile: ${error.message}`);
+        console.error('Error:', error);
+    } finally {
+        showLoading(false);
+    }
+}
+
+/**
+ * Parse experience from text
+ */
+function parseExperience(text) {
+    if (!text.trim()) return [];
+
+    return text.split('\n')
+        .filter(line => line.trim())
+        .map(line => {
+            // Parse: "Title at Company (Duration)" or "Title at Company - Duration"
+            const parts = line.split(/\bat\b|\s-\s/i);
+            return {
+                title: parts[0]?.trim() || 'Unknown',
+                company: parts[1]?.trim()?.replace(/[()]/g, '') || 'Unknown',
+                duration: parts[2]?.trim()?.replace(/[()]/g, '') || ''
+            };
+        });
+}
+
+/**
+ * Parse education from text
+ */
+function parseEducation(text) {
+    if (!text.trim()) return [];
+
+    return text.split('\n')
+        .filter(line => line.trim())
+        .map(line => {
+            // Parse: "Degree in Field from School (Year)"
+            const degreeMatch = line.match(/^([^from]+?)\s+from\s+(.+?)(?:\((\d+)\))?$/i);
+            if (degreeMatch) {
+                return {
+                    degree: degreeMatch[1].trim(),
+                    school: degreeMatch[2].trim(),
+                    year: degreeMatch[3] || ''
+                };
+            }
+            // Fallback for simpler format
+            return {
+                degree: line.trim(),
+                school: '',
+                year: ''
+            };
+        });
+}
+
+/**
+ * Parse skills from text
+ */
+function parseSkills(text) {
+    if (!text.trim()) return [];
+
+    return text.split(',')
+        .map(skill => skill.trim())
+        .filter(skill => skill);
+}
 
 /**
  * Load mock profile
@@ -110,9 +223,9 @@ async function loadRealProfile() {
 function handleProfileLoaded(data) {
     isProfileLoaded = true;
 
-    // Update profile status
-    document.getElementById('profile-name').textContent = `📌 ${data.profile_name}`;
-    document.getElementById('profile-headline').textContent = data.profile_headline;
+    // Update profile status (use different IDs to avoid conflicts)
+    document.getElementById('profile-status-name').textContent = `📌 ${data.profile_name}`;
+    document.getElementById('profile-status-headline').textContent = data.profile_headline;
     profileStatus.style.display = 'block';
 
     // Show next sections

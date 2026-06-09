@@ -42,13 +42,33 @@ def health_check():
 @app.route('/api/load-profile', methods=['POST'])
 def load_profile():
     """
-    Load a LinkedIn profile and prepare it for querying.
+    Load a profile and prepare it for querying.
 
-    Request body:
+    Request body (Option 1 - User-provided profile):
     {
-        "use_mock": true,
-        "linkedin_url": "https://linkedin.com/in/..." (optional if use_mock=true),
-        "api_key": "..." (optional, for real API calls)
+        "use_mock": false,
+        "profile_data": {
+            "name": "John Smith",
+            "headline": "Senior Engineer",
+            "location": "San Francisco",
+            "company": "Google",
+            "summary": "...",
+            "experience": [...],
+            "education": [...],
+            "skills": [...]
+        }
+    }
+
+    Request body (Option 2 - Mock data):
+    {
+        "use_mock": true
+    }
+
+    Request body (Option 3 - LinkedIn API):
+    {
+        "use_mock": false,
+        "linkedin_url": "https://linkedin.com/in/...",
+        "api_key": "..."
     }
 
     Returns:
@@ -60,17 +80,29 @@ def load_profile():
 
         logger.info(f"Loading profile (use_mock={use_mock})")
 
-        # Extract profile
-        profile = extract_linkedin_profile(
-            linkedin_profile_url=data.get('linkedin_url', ''),
-            api_key=data.get('api_key'),
-            use_mock=use_mock
-        )
+        # Option 1: User-provided profile data from form
+        if not use_mock and 'profile_data' in data:
+            logger.info("Using user-provided profile data from form")
+            profile = data.get('profile_data', {})
+
+        # Option 2: Mock data
+        elif use_mock:
+            logger.info("Using mock profile data")
+            profile = extract_linkedin_profile(use_mock=True)
+
+        # Option 3: LinkedIn API (if credentials available)
+        else:
+            logger.info("Fetching from API")
+            profile = extract_linkedin_profile(
+                linkedin_profile_url=data.get('linkedin_url', ''),
+                api_key=data.get('api_key'),
+                use_mock=False
+            )
 
         if not profile:
             return jsonify({
                 'success': False,
-                'error': 'Failed to extract profile'
+                'error': 'Failed to load profile'
             }), 400
 
         # Process for RAG
