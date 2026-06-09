@@ -85,17 +85,58 @@ http://localhost:5000
 
 ### Web Interface
 
-1. **Load Profile**
-   - Click "Load Mock Profile" (uses demo data)
-   - Or provide LinkedIn URL + API key (if using real API)
+#### 1. Enter Profile Information (3 Options)
 
-2. **Generate Facts**
-   - Click "Generate Interesting Facts"
-   - Get 3 personalized icebreaker facts
+**Option A: Fill in the Form (Recommended)**
+- Enter name, headline, location, company
+- Add bio/summary
+- List work experience (one per line)
+- List education (one per line)
+- Add skills (comma-separated)
+- Click "Load Profile"
 
-3. **Ask Questions**
-   - Type questions about the person
-   - Get answers grounded in their profile
+Example format:
+```
+Name: Sarah Chen
+Headline: Senior Machine Learning Engineer
+Location: San Francisco, CA
+Company: TechCorp
+Summary: Passionate about building AI systems
+
+Experience:
+Senior ML Engineer at TechCorp (2022-present)
+ML Engineer at DataFlow Inc (2019-2022)
+
+Education:
+MS Computer Science from Stanford University (2019)
+BS Mathematics from UC Berkeley (2017)
+
+Skills:
+Python, Machine Learning, TensorFlow, System Design, Leadership
+```
+
+**Option B: Use Demo Profile**
+- Select "Use Demo Profile (Mock Data)"
+- Click "Load Demo Profile"
+- Pre-loaded professional profile for testing
+
+**Option C: Provide API Credentials** (if you have access)
+- Provide LinkedIn URL + API key
+- System fetches real profile data
+
+#### 2. Generate Facts
+- Click "Generate Interesting Facts"
+- Get 3 personalized icebreaker facts
+- Wait 3-5 seconds for LLM to process
+
+#### 3. Ask Questions
+- Type questions about the person
+- Get answers grounded in their profile
+- Examples:
+  - "What are their top skills?"
+  - "Tell me about their work at TechCorp"
+  - "What's their educational background?"
+  - "Describe their career progression"
 
 ### Command-Line Usage
 

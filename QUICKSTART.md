@@ -90,9 +90,42 @@ You'll see the icebreaker bot interface.
 
 ## Step 7: Use the Bot
 
-1. **Click "Load Mock Profile"**
-   - This loads a demo LinkedIn profile
-   - No API key needed
+### Option A: Fill in the Form (Recommended)
+
+1. **Enter Profile Information**
+   - Fill in the form fields:
+     - Name, job title, location, company
+     - Summary/bio
+     - Work experience (one per line)
+     - Education (one per line)
+     - Skills (comma-separated)
+   - Click "Load Profile"
+
+Example:
+```
+Name: Sarah Chen
+Headline: Senior Engineer at Google
+Location: San Francisco
+Company: Google
+Summary: 10 years building AI systems
+
+Experience:
+Senior Engineer at Google (2020-present)
+Engineer at Facebook (2018-2020)
+
+Education:
+BS Computer Science from Stanford (2018)
+
+Skills: Python, ML, System Design, Leadership
+```
+
+### Option B: Use Demo Profile
+
+1. **Select "Use Demo Profile"**
+2. **Click "Load Demo Profile"**
+3. Pre-loaded sample for testing
+
+### After Loading (Either Option)
 
 2. **Click "Generate Interesting Facts"**
    - Wait 3-5 seconds
@@ -100,7 +133,8 @@ You'll see the icebreaker bot interface.
 
 3. **Ask Questions**
    - Type: "What are their top skills?"
-   - Get answers about their profile
+   - Type: "Tell me about their work experience"
+   - Get answers grounded in the profile
 
 ## Done! 🎉
 
