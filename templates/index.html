@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Icebreaker Bot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Icebreaker Bot</h1>
+            <p>Generate personalized conversation starters from LinkedIn profiles</p>
+        </header>
+
+        <main>
+            <!-- Profile Loading Section -->
+            <section class="section">
+                <h2>Step 1: Load Profile</h2>
+                <div class="form-group">
+                    <label>
+                        <input type="radio" name="data-source" value="mock" checked>
+                        Use Mock Data (Demo Profile)
+                    </label>
+                    <label>
+                        <input type="radio" name="data-source" value="api">
+                        Use Real LinkedIn Profile (requires API key)
+                    </label>
+                </div>
+
+                <div id="mock-section" class="form-group">
+                    <button onclick="loadMockProfile()" class="btn btn-primary">
+                        Load Mock Profile
+                    </button>
+                    <p class="info-text">Loads a sample LinkedIn profile for demonstration</p>
+                </div>
+
+                <div id="api-section" class="form-group" style="display: none;">
+                    <input type="text" id="linkedin-url" placeholder="https://linkedin.com/in/..." class="input">
+                    <input type="password" id="api-key" placeholder="API Key (if available)" class="input">
+                    <button onclick="loadRealProfile()" class="btn btn-primary">
+                        Load Real Profile
+                    </button>
+                </div>
+
+                <div id="profile-status" class="status-box" style="display: none;">
+                    <p id="profile-name"></p>
+                    <p id="profile-headline" class="secondary-text"></p>
+                </div>
+            </section>
+
+            <!-- Facts Generation Section -->
+            <section class="section" id="facts-section" style="display: none;">
+                <h2>Step 2: Generate Icebreaker Facts</h2>
+                <button onclick="generateFacts()" class="btn btn-secondary">
+                    Generate Interesting Facts
+                </button>
+                <div id="facts-output" class="output-box"></div>
+            </section>
+
+            <!-- Q&A Section -->
+            <section class="section" id="qa-section" style="display: none;">
+                <h2>Step 3: Ask Questions</h2>
+                <div class="form-group">
+                    <input type="text"
+                           id="question-input"
+                           placeholder="Ask a question about this person..."
+                           class="input"
+                           onkeypress="if(event.key=='Enter') askQuestion()">
+                    <button onclick="askQuestion()" class="btn btn-secondary">
+                        Ask Question
+                    </button>
+                </div>
+                <div id="qa-output" class="output-box"></div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing...</p>
+            </div>
+
+            <!-- Error Messages -->
+            <div id="error-message" class="error-box" style="display: none;"></div>
+        </main>
+
+        <footer>
+            <p>Powered by LlamaIndex + Local Qwen2.5:7b + HuggingFace Embeddings</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
