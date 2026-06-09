@@ -90,50 +90,55 @@ You'll see the icebreaker bot interface.
 
 ## Step 7: Use the Bot
 
-### Option A: Fill in the Form (Recommended)
+### Option A: Paste Your Resume (Recommended) ⭐
 
-1. **Enter Profile Information**
-   - Fill in the form fields:
-     - Name, job title, location, company
-     - Summary/bio
-     - Work experience (one per line)
-     - Education (one per line)
-     - Skills (comma-separated)
-   - Click "Load Profile"
+1. **Copy your resume or LinkedIn bio**
+   - Your LinkedIn profile text
+   - Or your actual resume
+   - Or any professional bio
 
-Example:
+2. **Paste it into the text box**
+   - Just paste the entire text
+   - Bot will automatically parse it
+   - Extracts: name, job title, experience, education, skills
+
+3. **Click "Load Profile"**
+   - Wait 1-2 seconds
+   - Profile loaded and indexed
+
+Example format (just paste as-is):
 ```
-Name: Sarah Chen
-Headline: Senior Engineer at Google
-Location: San Francisco
-Company: Google
-Summary: 10 years building AI systems
+Sarah Chen | Senior Engineer at Google | San Francisco, CA
+
+10+ years building AI systems and leading teams.
 
 Experience:
-Senior Engineer at Google (2020-present)
-Engineer at Facebook (2018-2020)
+- Senior Engineer at Google (2020-present)
+- Engineer at Facebook (2018-2020)
+- Junior Engineer at Startup Inc (2016-2018)
 
 Education:
-BS Computer Science from Stanford (2018)
+- BS Computer Science from Stanford University (2018)
+- MS Computer Science from Stanford University (2020)
 
-Skills: Python, ML, System Design, Leadership
+Skills: Python, Machine Learning, System Design, Leadership
 ```
 
 ### Option B: Use Demo Profile
 
-1. **Select "Use Demo Profile"**
-2. **Click "Load Demo Profile"**
-3. Pre-loaded sample for testing
+1. **Click "Load Demo Profile"**
+   - Pre-loaded sample professional profile
+   - For testing and learning
 
-### After Loading (Either Option)
+### After Loading
 
 2. **Click "Generate Interesting Facts"**
    - Wait 3-5 seconds
-   - Gets 3 personalized icebreaker facts
+   - Get 3 personalized icebreaker facts
 
 3. **Ask Questions**
    - Type: "What are their top skills?"
-   - Type: "Tell me about their work experience"
+   - Type: "Tell me about their experience at Google"
    - Get answers grounded in the profile
 
 ## Done! 🎉

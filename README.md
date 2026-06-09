@@ -83,60 +83,57 @@ http://localhost:5000
 
 ## Usage
 
-### Web Interface
+### Web Interface - 3 Simple Steps
 
-#### 1. Enter Profile Information (3 Options)
+#### Step 1: Paste Your Resume or Bio
 
-**Option A: Fill in the Form (Recommended)**
-- Enter name, headline, location, company
-- Add bio/summary
-- List work experience (one per line)
-- List education (one per line)
-- Add skills (comma-separated)
-- Click "Load Profile"
+**Just copy and paste:**
+- Your LinkedIn profile text
+- Your resume
+- Any professional bio
 
-Example format:
+The bot automatically parses it to extract:
+- Name & headline
+- Work experience
+- Education
+- Skills
+
+**Example:** Paste this directly:
 ```
-Name: Sarah Chen
-Headline: Senior Machine Learning Engineer
-Location: San Francisco, CA
-Company: TechCorp
-Summary: Passionate about building AI systems
+Sarah Chen | Senior ML Engineer | San Francisco, CA
+
+10+ years building AI systems and leading engineering teams.
 
 Experience:
-Senior ML Engineer at TechCorp (2022-present)
-ML Engineer at DataFlow Inc (2019-2022)
+- Senior ML Engineer at Google (2020-present)
+- ML Engineer at Facebook (2018-2020)
+- Junior Engineer at Startup Inc (2016-2018)
 
 Education:
-MS Computer Science from Stanford University (2019)
-BS Mathematics from UC Berkeley (2017)
+- MS Computer Science from Stanford (2020)
+- BS Computer Science from Stanford (2018)
 
-Skills:
-Python, Machine Learning, TensorFlow, System Design, Leadership
+Skills: Python, Machine Learning, TensorFlow, System Design, Leadership
 ```
 
-**Option B: Use Demo Profile**
-- Select "Use Demo Profile (Mock Data)"
-- Click "Load Demo Profile"
-- Pre-loaded professional profile for testing
+**Or use Demo Profile:**
+- Click "Load Demo Profile" to test with sample data
 
-**Option C: Provide API Credentials** (if you have access)
-- Provide LinkedIn URL + API key
-- System fetches real profile data
-
-#### 2. Generate Facts
+#### Step 2: Generate Icebreaker Facts
 - Click "Generate Interesting Facts"
-- Get 3 personalized icebreaker facts
-- Wait 3-5 seconds for LLM to process
+- Wait 3-5 seconds
+- Get 3 personalized conversation starters
 
-#### 3. Ask Questions
+#### Step 3: Ask Questions
 - Type questions about the person
 - Get answers grounded in their profile
-- Examples:
-  - "What are their top skills?"
-  - "Tell me about their work at TechCorp"
-  - "What's their educational background?"
-  - "Describe their career progression"
+
+**Example questions:**
+- "What are their top skills?"
+- "Tell me about their work at Google"
+- "What's their educational background?"
+- "Describe their career progression"
+- "What companies have they worked at?"
 
 ### Command-Line Usage
 
