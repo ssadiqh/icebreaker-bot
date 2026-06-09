@@ -8,54 +8,105 @@ const errorMessage = document.getElementById('error-message');
 const loading = document.getElementById('loading');
 const factsSection = document.getElementById('facts-section');
 const qaSection = document.getElementById('qa-section');
-const mockSection = document.getElementById('mock-section');
-const apiSection = document.getElementById('api-section');
 const profileStatus = document.getElementById('profile-status');
 
 // Track if profile is loaded
 let isProfileLoaded = false;
 
-// Profile input type radio buttons
-document.querySelectorAll('input[name="profile-input-type"]').forEach(radio => {
-    radio.addEventListener('change', function() {
-        const formSection = document.getElementById('form-input-section');
-        const mockSection = document.getElementById('mock-input-section');
+/**
+ * Parse resume text and extract profile information
+ */
+function parseResume(resumeText) {
+    if (!resumeText.trim()) {
+        throw new Error('Resume text cannot be empty');
+    }
 
-        if (this.value === 'form') {
-            formSection.style.display = 'block';
-            mockSection.style.display = 'none';
-        } else if (this.value === 'mock') {
-            formSection.style.display = 'none';
-            mockSection.style.display = 'block';
+    const lines = resumeText.split('\n').filter(line => line.trim());
+
+    // Extract name (usually first line)
+    const firstLine = lines[0] || 'Unknown';
+    const name = firstLine.split('|')[0]?.trim() || firstLine;
+
+    // Extract headline and location (might be in first line)
+    let headline = '';
+    let location = '';
+    if (firstLine.includes('|')) {
+        const parts = firstLine.split('|');
+        headline = parts[1]?.trim() || '';
+        location = parts[2]?.trim() || '';
+    }
+
+    // Extract sections
+    const experienceLines = [];
+    const educationLines = [];
+    const skillsLines = [];
+    let currentSection = '';
+
+    for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].toLowerCase();
+
+        // Detect sections
+        if (line.includes('experience') || line.includes('work')) {
+            currentSection = 'experience';
+            continue;
+        } else if (line.includes('education')) {
+            currentSection = 'education';
+            continue;
+        } else if (line.includes('skill')) {
+            currentSection = 'skills';
+            continue;
         }
+
+        // Add content to appropriate section
+        const content = lines[i].trim();
+        if (content && !content.includes(':')) {
+            if (currentSection === 'experience' && (content.includes('-') || content.includes('at') || content.includes('•'))) {
+                experienceLines.push(content.replace(/^[•\-*]\s*/, ''));
+            } else if (currentSection === 'education' && (content.toLowerCase().includes('university') || content.toLowerCase().includes('college') || content.toLowerCase().includes('school') || content.toLowerCase().includes('degree'))) {
+                educationLines.push(content.replace(/^[•\-*]\s*/, ''));
+            } else if (currentSection === 'skills') {
+                skillsLines.push(content.replace(/^[•\-*]\s*/, ''));
+            }
+        }
+    }
+
+    // Extract skills from skill lines
+    const skills = [];
+    skillsLines.forEach(line => {
+        skills.push(...line.split(',').map(s => s.trim()).filter(s => s && s.length < 50));
     });
-});
+
+    // Create profile object
+    const profile = {
+        name: name || 'Professional',
+        headline: headline || 'Professional',
+        location: location || '',
+        summary: resumeText.substring(0, 500),
+        experience: experienceLines.slice(0, 5),
+        education: educationLines.slice(0, 3),
+        skills: skills.slice(0, 20)
+    };
+
+    return profile;
+}
 
 /**
- * Load profile from form input
+ * Load profile from resume text
  */
-async function loadProfileFromForm() {
+async function loadProfileFromResume() {
     try {
-        // Get form values
-        const profileData = {
-            name: document.getElementById('profile-name').value.trim(),
-            headline: document.getElementById('profile-headline').value.trim(),
-            location: document.getElementById('profile-location').value.trim(),
-            company: document.getElementById('profile-company').value.trim(),
-            summary: document.getElementById('profile-summary').value.trim(),
-            experience: parseExperience(document.getElementById('profile-experience').value),
-            education: parseEducation(document.getElementById('profile-education').value),
-            skills: parseSkills(document.getElementById('profile-skills').value)
-        };
+        const resumeText = document.getElementById('resume-text').value;
 
-        // Validate required fields
-        if (!profileData.name) {
-            showError('Please enter at least a name');
+        if (!resumeText.trim()) {
+            showError('Please paste your resume or bio');
             return;
         }
 
         showLoading(true);
         clearError();
+
+        // Parse resume locally
+        const profileData = parseResume(resumeText);
 
         // Send to backend
         const response = await fetch(`${API_BASE}/load-profile`, {
@@ -82,63 +133,6 @@ async function loadProfileFromForm() {
     } finally {
         showLoading(false);
     }
-}
-
-/**
- * Parse experience from text
- */
-function parseExperience(text) {
-    if (!text.trim()) return [];
-
-    return text.split('\n')
-        .filter(line => line.trim())
-        .map(line => {
-            // Parse: "Title at Company (Duration)" or "Title at Company - Duration"
-            const parts = line.split(/\bat\b|\s-\s/i);
-            return {
-                title: parts[0]?.trim() || 'Unknown',
-                company: parts[1]?.trim()?.replace(/[()]/g, '') || 'Unknown',
-                duration: parts[2]?.trim()?.replace(/[()]/g, '') || ''
-            };
-        });
-}
-
-/**
- * Parse education from text
- */
-function parseEducation(text) {
-    if (!text.trim()) return [];
-
-    return text.split('\n')
-        .filter(line => line.trim())
-        .map(line => {
-            // Parse: "Degree in Field from School (Year)"
-            const degreeMatch = line.match(/^([^from]+?)\s+from\s+(.+?)(?:\((\d+)\))?$/i);
-            if (degreeMatch) {
-                return {
-                    degree: degreeMatch[1].trim(),
-                    school: degreeMatch[2].trim(),
-                    year: degreeMatch[3] || ''
-                };
-            }
-            // Fallback for simpler format
-            return {
-                degree: line.trim(),
-                school: '',
-                year: ''
-            };
-        });
-}
-
-/**
- * Parse skills from text
- */
-function parseSkills(text) {
-    if (!text.trim()) return [];
-
-    return text.split(',')
-        .map(skill => skill.trim())
-        .filter(skill => skill);
 }
 
 /**
@@ -175,55 +169,12 @@ async function loadMockProfile() {
 }
 
 /**
- * Load real LinkedIn profile
- */
-async function loadRealProfile() {
-    try {
-        const linkedinUrl = document.getElementById('linkedin-url').value.trim();
-        const apiKey = document.getElementById('api-key').value.trim();
-
-        if (!linkedinUrl) {
-            showError('Please enter a LinkedIn profile URL');
-            return;
-        }
-
-        showLoading(true);
-        clearError();
-
-        const response = await fetch(`${API_BASE}/load-profile`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                use_mock: false,
-                linkedin_url: linkedinUrl,
-                api_key: apiKey
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.error || 'Failed to load profile');
-        }
-
-        handleProfileLoaded(data);
-    } catch (error) {
-        showError(`Error loading profile: ${error.message}`);
-        console.error('Error:', error);
-    } finally {
-        showLoading(false);
-    }
-}
-
-/**
  * Handle successful profile load
  */
 function handleProfileLoaded(data) {
     isProfileLoaded = true;
 
-    // Update profile status (use different IDs to avoid conflicts)
+    // Update profile status
     document.getElementById('profile-status-name').textContent = `📌 ${data.profile_name}`;
     document.getElementById('profile-status-headline').textContent = data.profile_headline;
     profileStatus.style.display = 'block';
@@ -369,19 +320,6 @@ function clearError() {
     errorMessage.textContent = '';
     errorMessage.style.display = 'none';
 }
-
-/**
- * Keyboard shortcuts
- */
-document.addEventListener('keydown', function(event) {
-    // Ctrl/Cmd + Enter to generate facts
-    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
-        if (factsSection.style.display !== 'none') {
-            event.preventDefault();
-            generateFacts();
-        }
-    }
-});
 
 /**
  * Initialize

@@ -10,69 +10,45 @@
     <div class="container">
         <header>
             <h1>🤖 AI Icebreaker Bot</h1>
-            <p>Generate personalized conversation starters from LinkedIn profiles</p>
+            <p>Paste your resume or bio and get personalized conversation starters</p>
         </header>
 
         <main>
-            <!-- Profile Input Section -->
+            <!-- Resume Input Section -->
             <section class="section">
-                <h2>Step 1: Enter Profile Information</h2>
+                <h2>Step 1: Paste Your Resume or Bio</h2>
+                <p class="info-text">Just copy and paste your resume, LinkedIn bio, or professional profile text below.</p>
 
                 <div class="form-group">
-                    <label>
-                        <input type="radio" name="profile-input-type" value="form" checked>
-                        Fill in the form below
-                    </label>
-                    <label>
-                        <input type="radio" name="profile-input-type" value="mock">
-                        Use Demo Profile (Mock Data)
-                    </label>
+                    <textarea id="resume-text"
+                              placeholder="Paste your resume, LinkedIn bio, or professional profile here...
+
+Example:
+Sarah Chen | Senior ML Engineer | San Francisco, CA
+
+10+ years building AI systems. Expert in machine learning and system design.
+
+Experience:
+- Senior ML Engineer at Google (2020-present)
+- ML Engineer at Facebook (2018-2020)
+- Junior Engineer at Startup Inc (2016-2018)
+
+Education:
+- MS Computer Science, Stanford University (2020)
+- BS Computer Science, Stanford University (2018)
+
+Skills: Python, Machine Learning, TensorFlow, Leadership, System Design"
+                              class="input"
+                              style="min-height: 200px;"></textarea>
                 </div>
 
-                <!-- Form-based input -->
-                <div id="form-input-section">
-                    <!-- Basic Info -->
-                    <div class="form-group">
-                        <h3>Basic Information</h3>
-                        <input type="text" id="profile-name" placeholder="Full Name" class="input">
-                        <input type="text" id="profile-headline" placeholder="Job Title (e.g., Senior Engineer)" class="input">
-                        <input type="text" id="profile-location" placeholder="Location (e.g., San Francisco, CA)" class="input">
-                        <input type="text" id="profile-company" placeholder="Current Company" class="input">
-                        <textarea id="profile-summary" placeholder="Bio/Summary (2-3 sentences)" class="input" style="min-height: 80px;"></textarea>
-                    </div>
-
-                    <!-- Work Experience -->
-                    <div class="form-group">
-                        <h3>Work Experience</h3>
-                        <p class="info-text">Enter one job per line: Title at Company (Duration)</p>
-                        <textarea id="profile-experience" placeholder="Senior Engineer at Google (2020-present)&#10;Software Engineer at Facebook (2018-2020)&#10;Junior Engineer at Startup (2016-2018)" class="input" style="min-height: 100px;"></textarea>
-                    </div>
-
-                    <!-- Education -->
-                    <div class="form-group">
-                        <h3>Education</h3>
-                        <p class="info-text">Enter one degree per line: Degree in Field from School (Year)</p>
-                        <textarea id="profile-education" placeholder="BS in Computer Science from Stanford University (2016)&#10;High School Diploma from Lincoln High School (2012)" class="input" style="min-height: 80px;"></textarea>
-                    </div>
-
-                    <!-- Skills -->
-                    <div class="form-group">
-                        <h3>Skills</h3>
-                        <p class="info-text">Enter skills separated by commas</p>
-                        <textarea id="profile-skills" placeholder="Python, Go, Kubernetes, Machine Learning, System Design, Leadership" class="input" style="min-height: 60px;"></textarea>
-                    </div>
-
-                    <button onclick="loadProfileFromForm()" class="btn btn-primary">
+                <div class="form-group" style="display: flex; gap: 10px;">
+                    <button onclick="loadProfileFromResume()" class="btn btn-primary" style="flex: 1;">
                         Load Profile
                     </button>
-                </div>
-
-                <!-- Mock data option -->
-                <div id="mock-input-section" style="display: none;">
-                    <button onclick="loadMockProfile()" class="btn btn-primary">
+                    <button onclick="loadMockProfile()" class="btn btn-secondary" style="flex: 1;">
                         Load Demo Profile
                     </button>
-                    <p class="info-text">Loads a sample profile for demonstration</p>
                 </div>
 
                 <!-- Profile status -->
